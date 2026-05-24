@@ -1,0 +1,77 @@
+internal class Program1
+{
+    public enum Grade
+    {
+        A, B, C, D, F
+    }
+    static Grade ToGetGrade(int score)
+    {
+        if (score >= 90) return (Grade.A);
+        else if (score >= 80) return (Grade.B);
+        else if (score >= 70) return (Grade.C);
+        else if (score >= 60) return (Grade.D);
+        else return (Grade.F);
+    }
+    static int MaxiumumValue(int[]scores)
+    {
+        int max= scores[0];
+        for (int i = 1; i < scores.Length; i++)
+        {
+            if (scores[i] > max)
+            {
+                max = scores[i];
+            }
+        }
+        return max;
+    }
+    static double CalculateAverage(int[] scores)
+    {
+        int sum = 0;
+       foreach(int num in scores)
+        {
+            sum += num;
+        }
+        return (double)sum / scores.Length;
+    } 
+    static int MinimumValue(int[] scores)
+    {
+        int min = scores[0];
+        for (int i = 1; i < scores.Length; i++)
+        {
+            if (scores[i] < min)
+            {
+                min = scores[i];
+            }
+        }  
+        return min;   
+    }
+    static void Main(string[] args)
+    {
+        int[] arr = new int[5];
+        for (int i = 0; i < arr.Length; i++)
+        {
+            int value;
+            do
+            {
+             Console.WriteLine($"Enter the Value for the student no {i + 1} :");
+            }
+            while (!int.TryParse(Console.ReadLine(), out value));
+            arr[i] = value;
+        }
+        Console.WriteLine("\nStudent Results:");
+
+        for (int i = 0; i < arr.Length; i++)
+        {
+            Grade grade = ToGetGrade(arr[i]);
+
+            Console.WriteLine($"Student {i + 1}: Score = {arr[i]}, Grade = {grade}");
+        }
+        Console.WriteLine("--------------------------");
+        int max = MaxiumumValue(arr);
+        int min =MinimumValue(arr);
+        double avg=CalculateAverage(arr);
+        Console.WriteLine($"maximum value is :{max}");
+        Console.WriteLine($"minimum value is :{min}");
+        Console.WriteLine($"Average of the marks is :{avg}");
+    }
+}
